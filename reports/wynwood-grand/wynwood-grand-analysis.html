@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wynwood Grand — 新加坡 EC 投资研报</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:#0b1120;color:#e2e8f0;line-height:1.75;min-height:100vh}
+.container{max-width:880px;margin:0 auto;padding:48px 24px 80px}
+a{text-decoration:none;color:#60a5fa}
+.hero{text-align:center;padding:48px 0 40px;border-bottom:1px solid #1e293b;margin-bottom:40px}
+.hero-badge{display:inline-block;background:#1e293b;color:#fbbf24;font-size:12px;font-weight:600;padding:4px 14px;border-radius:20px;margin-bottom:16px;letter-spacing:.5px}
+.hero h1{font-size:36px;font-weight:800;color:#fff;margin-bottom:8px}
+.hero .address{color:#94a3b8;font-size:15px;margin-bottom:20px}
+.kpi-row{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:20px}
+.kpi{background:#1e293b;border-radius:12px;padding:16px 24px;text-align:center;min-width:140px}
+.kpi .val{font-size:26px;font-weight:700;color:#fbbf24}
+.kpi .lbl{font-size:12px;color:#94a3b8;margin-top:4px}
+section{margin-bottom:48px}
+.section-title{font-size:22px;font-weight:700;color:#fbbf24;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.highlight-box{background:linear-gradient(135deg,#1e293b 0%,#0f172a 100%);border-left:4px solid #fbbf24;border-radius:0 12px 12px 0;padding:20px 24px;margin:20px 0}
+.verdict{background:linear-gradient(135deg,#7c2d12 0%,#662410 100%);border-radius:12px;padding:24px 28px;margin:24px 0}
+.summary-box{background:#1e293b;border-radius:12px;padding:24px 28px;margin:20px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid #1e293b;font-size:14px}
+th{color:#fbbf24;font-weight:600;background:#0f172a}
+td{color:#cbd5e1}
+.num-green{color:#22c55e;font-weight:600}
+.num-red{color:#ef4444;font-weight:600}
+.score-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin:20px 0}
+.score-card{background:#1e293b;border-radius:12px;padding:20px;position:relative;overflow:hidden}
+.score-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:#fbbf24}
+.score-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.score-name{font-weight:600;font-size:15px;color:#f1f5f9}
+.score-badge{font-size:20px;font-weight:700;color:#fbbf24}
+.score-bar-bg{height:8px;background:#334155;border-radius:4px;margin-top:8px;overflow:hidden}
+.score-bar{height:100%;border-radius:4px}
+.bar-high{background:linear-gradient(90deg,#22c55e,#4ade80)}
+.bar-mid{background:linear-gradient(90deg,#eab308,#facc15)}
+.bar-low{background:linear-gradient(90deg,#ef4444,#f87171)}
+.timeline{position:relative;padding-left:24px;margin:20px 0}
+.timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:#334155}
+.tl-item{position:relative;padding:12px 0 12px 20px}
+.tl-item::before{content:'';position:absolute;left:-20px;top:16px;width:10px;height:10px;border-radius:50%;background:#fbbf24;border:2px solid #0b1120}
+.tl-year{font-weight:700;color:#fbbf24;font-size:15px}
+.tl-detail{color:#94a3b8;font-size:13px;margin-top:2px}
+footer{text-align:center;color:#475569;font-size:12px;padding:32px 0 0;border-top:1px solid #1e293b;margin-top:40px;line-height:1.8}
+.disclaimer{font-style:italic;color:#64748b;font-size:12px;text-align:center;margin:24px 0 0;padding:16px;background:#1e293b;border-radius:8px}
+ul.check-list{list-style:none;padding:0}
+ul.check-list li{padding:4px 0;font-size:14px;color:#cbd5e1}
+ul.check-list li::before{content:'✓ ';color:#22c55e;font-weight:700}
+ul.check-list li.nag::before{content:'✗ ';color:#ef4444}
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.spec-card{background:#1e293b;border-radius:12px;padding:16px 18px;border-left:3px solid #60a5fa}
+.spec-card.full{grid-column:1/-1}
+.spec-label{font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.spec-value{font-size:15px;color:#e2e8f0;font-weight:600}
+.facility-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:16px 0}
+.facility-tag{background:#1e293b;border-radius:8px;padding:10px 14px;font-size:13px;display:flex;align-items:center;gap:8px}
+.facility-tag .icon{font-size:16px}
+.review-item{background:#1e293b;border-radius:12px;padding:16px 20px;margin:12px 0}
+.review-dimension{font-weight:700;color:#fbbf24;font-size:14px;margin-bottom:6px}
+.review-quote{color:#cbd5e1;font-size:14px;line-height:1.7;margin-bottom:6px}
+.review-source{font-size:12px;color:#64748b;font-style:italic}
+.positive{color:#22c55e}
+.negative{color:#ef4444}
+.star-rating{color:#fbbf24;font-size:18px;letter-spacing:2px}
+.num-red{color:#ef4444!important}
+.num-green{color:#22c55e!important}
+.red{color:#ef4444!important}
+.green{color:#22c55e!important}
+.label-neutral{font-weight:600}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-badge">EC · Executive Condominium · D25 Woodlands · 2026-12 开盘</div>
+  <h1>Wynwood Grand 丰木嘉园</h1>
+  <div class="address">Woodlands Drive 17（21–47 号）· Woodlands South · 99-Year Leasehold</div>
+  <div class="kpi-row">
+    <div class="kpi"><div class="val">6.49</div><div class="lbl">七维综合评分</div></div>
+    <div class="kpi"><div class="val">$1,783</div><div class="lbl">起价 psf</div></div>
+    <div class="kpi"><div class="val">—</div><div class="lbl">近 1 年均价 psf</div></div>
+    <div class="kpi"><div class="val">0</div><div class="lbl">累计交易（未开盘）</div></div>
+    <div class="kpi"><div class="val">430</div><div class="lbl">总单位数</div></div>
+  </div>
+</div>
+
+<!-- 执行摘要 -->
+<section>
+  <div class="section-title">📌 执行摘要</div>
+  <div class="highlight-box">
+    <strong>兀兰十年来首个 EC、全岛仅剩五块"旧规"EC 之一</strong>——CDL 城市发展于 2025 年 8 月以 <strong>$782 psf ppr</strong>（当时 EC 地价纪录）竞得 Woodlands Drive 17 地块，打造 430 套、14 栋 8 层的 Wynwood Grand。最大卖点不是产品本身，而是<strong>制度红利</strong>：地块 2026-05-08 新规前截标，沿用 <span class="positive">5 年 MOP + 10 年私有化 + 延迟付款计划（DPS）</span>，比新规 EC 早五年解锁流动性。
+  </div>
+  <div class="summary-box">
+    <strong>一句话结论：</strong>Wynwood Grand 吃的是"北部区域中心 + RTS 跨境枢纽 + 十年首盘稀缺"三重前瞻逻辑，CDL 顶级品牌与旧规红利叠加，产品力扎实；但 <strong>$1,783 psf 起的定价处于 EC 历史高位</strong>（创纪录地价必然传导），且距 TOP 2030 尚有约三年半等待期。适合<span class="label-neutral">认可北部长期转型、能接受长锁定的 HDB 升级家庭自住</span>，短线与现金流投资者不宜。
+  </div>
+</section>
+
+<!-- 项目核心参数 -->
+<section>
+  <div class="section-title">🏗️ 项目核心参数</div>
+  <div class="spec-grid">
+    <div class="spec-card"><div class="spec-label">开发商</div><div class="spec-value">CDL Divine Pte. Ltd.（CDL 城市发展子公司）</div></div>
+    <div class="spec-card"><div class="spec-label">总单位数</div><div class="spec-value">430 套 · 14 栋 8 层</div></div>
+    <div class="spec-card"><div class="spec-label">地契</div><div class="spec-value">99 年（自 2025-11-24 起算）</div></div>
+    <div class="spec-card"><div class="spec-label">土地成本</div><div class="spec-value">$360.9M · $782.41 psf ppr（竞标时 EC 纪录）</div></div>
+    <div class="spec-card"><div class="spec-label">TOP / 交付</div><div class="spec-value">预计 3Q 2030 TOP · 2032-02-28 空置交付</div></div>
+    <div class="spec-card"><div class="spec-label">开盘节点</div><div class="spec-value">E-申请 2026-12-11～27 · 选购 2027-01-16</div></div>
+    <div class="spec-card"><div class="spec-label">车位</div><div class="spec-value">352 个（含 4 EV、6 无障碍、2 幼托）</div></div>
+    <div class="spec-card"><div class="spec-label">建筑团队</div><div class="spec-value">ADDP Architects · Woh Hup 承建 · Ecoplan 景观</div></div>
+    <div class="spec-card full"><div class="spec-label">占地 / 容积率</div><div class="spec-value">271,328 sqft（25,207.2 sqm）· Plot Ratio 1.7 · 含 500 sqm 幼儿发展中心（ECDC）</div></div>
+  </div>
+
+  <h3 style="color:#f1f5f9;margin:20px 0 10px">户型分布与官方定价</h3>
+  <table>
+    <tr><th>户型</th><th>面积 (sqft)</th><th>套数</th><th>起价</th><th>折合 psf</th></tr>
+    <tr><td>3 Bedroom Deluxe</td><td>829 – 915</td><td>160</td><td>$1,478,000</td><td>~$1,783</td></tr>
+    <tr><td>4 Bedroom Premium</td><td>1,066 – 1,173</td><td>248</td><td>$1,908,000</td><td>~$1,790</td></tr>
+    <tr><td>5 Bedroom Premium</td><td>1,313</td><td>22</td><td>$2,348,000</td><td>~$1,788</td></tr>
+  </table>
+  <p style="color:#94a3b8;font-size:13px">▶ 4 房占比 58%（248/430）为主力，3 房 37%、5 房仅 5%；约 84% 单位南北朝向。三档户型 psf 高度一致（$1,783–1,790），定价策略整齐——这是 CDL 对标区域中心高端盘的定价，而非传统 EC 折价盘。</p>
+
+  <h3 style="color:#f1f5f9;margin:20px 0 10px">配套设施（45+ 项）</h3>
+  <div class="facility-grid">
+    <div class="facility-tag"><span class="icon">🏊</span> 50m 泳池 + 25m 儿童池</div>
+    <div class="facility-tag"><span class="icon">🏛️</span> 双层 Club Wynwood 会所</div>
+    <div class="facility-tag"><span class="icon">💪</span> Gymnasium 健身房</div>
+    <div class="facility-tag"><span class="icon">🎾</span> 网球场</div>
+    <div class="facility-tag"><span class="icon">💼</span> Co-working 创意工作室</div>
+    <div class="facility-tag"><span class="icon">🍳</span> Culinary Pavilion 烹饪亭</div>
+    <div class="facility-tag"><span class="icon">🧘</span> Yoga Deck 瑜伽平台</div>
+    <div class="facility-tag"><span class="icon">🏃</span> Jogging Trail 慢跑道</div>
+    <div class="facility-tag"><span class="icon">🧒</span> Kids Adventure Play 探险乐园</div>
+    <div class="facility-tag"><span class="icon">👶</span> Sprout Club + 500sqm 幼托中心</div>
+  </div>
+
+  <h3 style="color:#f1f5f9;margin:20px 0 10px">交通与教育</h3>
+  <table>
+    <tr><th>项目</th><th>详情</th></tr>
+    <tr><td>🚇 地铁</td><td><strong>Woodlands South MRT (TE3)</strong> 约 270–300m，步行 3–5 分钟；1 站到 Woodlands 转换站（NSL），2 站到 Woodlands North（RTS Link 新加坡端）</td></tr>
+    <tr><td>🚗 快速路</td><td>SLE / BKE 近在咫尺，CTE 与规划中的 North-South Corridor 连接市区</td></tr>
+    <tr><td>🏫 学校</td><td>Innova Primary（Woodlands Drive 17 沿线）、Woodlands Primary、Admiralty Primary、Christ Church Secondary、Singapore Sports School、Republic Polytechnic、未来 Yishun Innova JC</td></tr>
+    <tr><td>🛍️ 商圈</td><td>Causeway Point、Vista Point、Woods Square、Woodlands Civic Centre、Kampung Admiralty</td></tr>
+    <tr><td>🏥 医疗</td><td>Woodlands Health Campus 紧邻（综合医院 + 长期护理 + 社区医院一体化）</td></tr>
+    <tr><td>🌳 自然</td><td>1.5 公顷 Woodlands Healing Garden 正面、Admiralty Park、Woodlands Waterfront Park、1.9km WoodsVista Gallery 步行自行车道</td></tr>
+  </table>
+</section>
+
+<!-- 七维评分 -->
+<section>
+  <div class="section-title">⭐ 七维评分</div>
+  <p style="color:#94a3b8;font-size:13px;margin-bottom:14px">适用标准：套二 · EC（MOP 前锚，权重 20/8/27/10/10/15/10）。项目为 2026-05-08 新规前的旧规期房，按框架 §0.1 期房规则处理（租金用同区估算、流动性按 MOP 前基准）。</p>
+  <div class="score-grid">
+    <div class="score-card"><div class="score-header"><div class="score-name">地段 Location</div><div class="score-badge">7.50 / 10</div></div><div class="score-bar-bg"><div class="score-bar bar-high" style="width:75%"></div></div><p style="font-size:13px;color:#94a3b8;margin-top:8px">权重 20% · OCR D25 基准 6 + MRT 300m 内 +1 + 学校 ≥2 所 +0.5；区域中心前瞻不重复加分</p></div>
+    <div class="score-card"><div class="score-header"><div class="score-name">租金回报 Rental Yield</div><div class="score-badge">3.00 / 10</div></div><div class="score-bar-bg"><div class="score-bar bar-low" style="width:30%"></div></div><p style="font-size:13px;color:#94a3b8;margin-top:8px">权重 8% · MOP 前不可整租；同区私宅毛回报约 3.8% → 锚 5.8 × 0.5 = 2.9（估算值，封顶 5）</p></div>
+    <div class="score-card"><div class="score-header"><div class="score-name">资本增值 Appreciation</div><div class="score-badge">7.50 / 10</div></div><div class="score-bar-bg"><div class="score-bar bar-high" style="width:75%"></div></div><p style="font-size:13px;color:#94a3b8;margin-top:8px">权重 27% · 折价率约 85%（vs 同区私宅 ~$2,100）落 80-90% 档；北部转型预期已在定价反映，不叠加</p></div>
+    <div class="score-card"><div class="score-header"><div class="score-name">开发商信誉 Developer</div><div class="score-badge">9.00 / 10</div></div><div class="score-bar-bg"><div class="score-bar bar-high" style="width:90%"></div></div><p style="font-size:13px;color:#94a3b8;margin-top:8px">权重 10% · CDL 顶级上市，Copen Grand / Lumina Grand / Piermont Grand 等 EC 交付口碑</p></div>
+    <div class="score-card"><div class="score-header"><div class="score-name">持有成本 Holding Cost</div><div class="score-badge">7.50 / 10</div></div><div class="score-bar-bg"><div class="score-bar bar-high" style="width:75%"></div></div><p style="font-size:13px;color:#94a3b8;margin-top:8px">权重 10% · 新盘 MCST 估算 $300–500 档 + 绿色认证省费；首置无 ABSD、CPF 津贴 $30,000</p></div>
+    <div class="score-card"><div class="score-header"><div class="score-name">退出流动性 Exit Liquidity</div><div class="score-badge">3.50 / 10</div></div><div class="score-bar-bg"><div class="score-bar bar-low" style="width:35%"></div></div><p style="font-size:13px;color:#94a3b8;margin-top:8px">权重 15% · MOP 前基准 3（不可转售）；旧规 5 年 MOP 较新规 10 年提前解锁，+0.5</p></div>
+    <div class="score-card"><div class="score-header"><div class="score-name">风险控制 Risk</div><div class="score-badge">5.50 / 10</div></div><div class="score-bar-bg"><div class="score-bar bar-mid" style="width:55%"></div></div><p style="font-size:13px;color:#94a3b8;margin-top:8px">权重 10% · MOP 前基准 5（MSR 30% + 政策锁定 + 无退出）；旧规锁定较短 +0.5，交付风险不计本维度</p></div>
+  </div>
+
+  <div class="verdict">
+    <strong>综合评分：6.49 / 10</strong> —— 加权计算（7.5×20% + 3.0×8% + 7.5×27% + 9.0×10% + 7.5×10% + 3.5×15% + 5.5×10% = 6.49）。落在「可考虑」区间（6.0–7.4）。开发商（9.0）与增值（7.5）为得分主力，租金与流动性受 EC MOP 前制度性压制——这是所有未 MOP EC 的共性，并非本项目独有缺陷。
+  </div>
+</section>
+
+<!-- 价格走势与区域对比 -->
+<section>
+  <div class="section-title">📈 价格走势与区域对比</div>
+  <p style="color:#cbd5e1;font-size:14px">项目尚未开盘（选购日 2027-01-16），无成交记录与价格时间序列。以下以官方定价与同区可比项目做静态对标：</p>
+  <table>
+    <tr><th>可比项目</th><th>类型 / 位置</th><th>参考 psf</th><th>相对 Wynwood</th></tr>
+    <tr><td><strong>Wynwood Grand</strong></td><td>新 EC · D25 Woodlands South</td><td>$1,783 起</td><td>基准</td></tr>
+    <tr><td>Norwood Grand</td><td>新私宅 · D25 Woodlands</td><td>~$2,100</td><td><span class="num-red">+17.8%</span>（私宅溢价）</td></tr>
+    <tr><td>Copen Grand（现价）</td><td>新 EC · D24 Tengah</td><td>~$1,656</td><td><span class="num-green">-7.1%</span>（同为新 EC）</td></tr>
+    <tr><td>Forestville / Northwave</td><td>已私有化 EC · D25</td><td>~$1,100–1,300</td><td><span class="num-green">-27%～-38%</span>（楼龄折价）</td></tr>
+  </table>
+  <div class="highlight-box">
+    <strong>解读：</strong>$1,783 psf 的定价意味着 Wynwood Grand <strong>几乎不吃传统 EC 折价</strong>——与同区新私宅 Norwood Grand（~$2,100）的价差仅约 18%，却已高于 Copen Grand 当前二手价约 7%。支撑逻辑有二：一是 <span class="positive">$782 psf ppr 的创纪录地价</span>封死了低价可能；二是旧规 MOP + DPS 的稀缺性溢价。反过来，这也意味着<span class="label-neutral">安全边际被前置定价消耗</span>，未来增值更依赖 Woodlands Regional Centre 与 RTS 的实际落地，而非"低买高卖"的折价收敛。
+  </div>
+  <p style="color:#94a3b8;font-size:13px">※ 价格为官方公布的指定户型起价与公开市场参考值，非最终成交均价；新 EC 实际售价以开发商价目表为准。</p>
+</section>
+
+<!-- EC 合规说明 -->
+<section>
+  <div class="section-title">📋 EC 合规说明</div>
+  <div class="highlight-box" style="border-left-color:#22c55e">
+    <strong>旧规"祖父条款"是本盘核心稀缺资产</strong>：地块于 2025-08 截标、早于 2026-05-08 新规生效，因此沿用旧规——MOP 5 年、私有化 10 年、DPS 可用、首/二次购房者配额 70/30。全岛仅剩五块此类地块。
+  </div>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-year">2025-08-26</div><div class="tl-detail">HDB 招标截标，CDL 以 $360.9M（$782.41 psf ppr）中标，创当时 EC 地价纪录</div></div>
+    <div class="tl-item"><div class="tl-year">2025-11-24</div><div class="tl-detail">99 年地契起算</div></div>
+    <div class="tl-item"><div class="tl-year">2026-12-11 ～ 27</div><div class="tl-detail">E-Application 开放（已启动）</div></div>
+    <div class="tl-item"><div class="tl-year">2027-01-16</div><div class="tl-detail">正式选购日（Booking）</div></div>
+    <div class="tl-item"><div class="tl-year">3Q 2030</div><div class="tl-detail">预计 TOP 获临时入伙证</div></div>
+    <div class="tl-item"><div class="tl-year">2035（TOP+5）</div><div class="tl-detail">旧规 5 年 MOP 届满 → 可整租 / 转售给符合条件买家</div></div>
+    <div class="tl-item"><div class="tl-year">2040（TOP+10）</div><div class="tl-detail">完全私有化 → 可向外国人 / 公司出售，买家池全面打开</div></div>
+  </div>
+  <table>
+    <tr><th>约束</th><th>说明</th></tr>
+    <tr><td>买家资格</td><td>新加坡公民家庭；家庭月收入上限 $16,000（首次/二次购房者同日选购，配额 70/30）</td></tr>
+    <tr><td>MOP 限制</td><td>5 年内不得整间出租、不得转售（可售回政府或符合条件买家）；比新规 EC 早 5 年解锁</td></tr>
+    <tr><td>贷款约束</td><td>受 MSR 30% 上限约束（非 TDSR 60%）；提供延迟付款计划 DPS</td></tr>
+    <tr><td>CPF 津贴</td><td>合资格首购家庭最高 $30,000 CPF Housing Grant；SC/SPR 家庭可获 $10,000 Citizen Top-Up</td></tr>
+  </table>
+</section>
+
+<!-- 居住体验 -->
+<section>
+  <div class="section-title">💬 真实居住体验</div>
+  <div class="highlight-box" style="border-left-color:#94a3b8">
+    <strong>数据说明：</strong>项目为 2026-12 新开盘期房，尚无入住住户与真实评价。以下基于邻近同类项目（Copen Grand、Forestville、Northwave 等兀兰 EC）与区域实地测评的推断，仅供预期管理，不代表本项目实际交付表现。
+  </div>
+  <div class="review-item">
+    <div class="review-dimension">👍 正面预期</div>
+    <div class="review-quote">"Woodlands South 一带的生活成熟度在北部数一数二——Causeway Point、Woods Square、Woodlands Health 都在步行或一站地铁范围，日常采买和就医不用开车，对有老人小孩的家庭很友好。"</div>
+    <div class="review-source">— 基于区域实地测评与兀兰 EC 住户反馈推断</div>
+  </div>
+  <div class="review-item">
+    <div class="review-dimension">👍 正面预期</div>
+    <div class="review-quote">"CDL 的 EC 交付记录在业内属第一梯队，Copen Grand、Lumina Grand 均口碑良好；本项目 84% 南北朝向、双层会所 + 50m 泳池，产品设计对标私宅而非普通 EC。"</div>
+    <div class="review-source">— 基于 CDL 过往 EC 项目品质与官方产品披露推断</div>
+  </div>
+  <div class="review-item">
+    <div class="review-dimension">👎 负面预期</div>
+    <div class="review-quote">"定价是最大争议点——$1,783 psf 起几乎追平同区新私宅，创纪录地价的成本全部转嫁给买家；加上 2030 才 TOP，买入后要等三年多才能入住，期间资金机会成本不低。"</div>
+    <div class="review-source">— 基于定价对比与期房属性的普遍买家关切</div>
+  </div>
+  <div class="review-item">
+    <div class="review-dimension">⚠️ 中性观察</div>
+    <div class="review-quote">"北部区域中心、RTS、Woodlands Gateway 都是 5–15 年的长周期利好，落地节奏存在不确定性。买入逻辑本质是押注北部转型，而非短期套利——这点需要与自住需求匹配。"</div>
+    <div class="review-source">— 区域规划公开信息与市场共识</div>
+  </div>
+  <div class="summary-box">
+    <strong>居住体验综合预期：★★★★☆（4.0/5，推断值）</strong> —— 区域成熟度与开发商品质构成扎实底盘，产品力对标私宅；扣分主要在高定价与三年等待期。正式评级需待 2030 交付、真实住户评价出现后更新。
+  </div>
+</section>
+
+<!-- 风险提示 -->
+<section>
+  <div class="section-title">⚠️ 风险提示</div>
+  <table>
+    <tr><th>风险</th><th>等级</th><th>说明</th></tr>
+    <tr><td>定价偏高 / 安全边际薄</td><td class="label-neutral">高</td><td>$1,783 psf 起处 EC 历史高位，创纪录地价成本转嫁，折价收敛空间有限</td></tr>
+    <tr><td>期房交付与等待</td><td class="label-neutral">中高</td><td>TOP 3Q 2030，约 3.5 年建筑期；DPS 可延后付款但资金仍有机会成本</td></tr>
+    <tr><td>北部规划落地节奏</td><td class="label-neutral">中</td><td>区域中心约 10 万岗位、Woodlands Gateway 35 公顷、RTS 均为 5–15 年长周期</td></tr>
+    <tr><td>EC 流动性锁定</td><td class="label-neutral">中</td><td>5 年 MOP 内不可整租/转售，买家池限 SC/PR 家庭</td></tr>
+    <tr><td>无二手价锚</td><td class="label-neutral">中</td><td>新盘无转售样本，价格发现不充分，开盘去化率是重要观察指标</td></tr>
+    <tr><td>政策调整</td><td class="label-neutral">中低</td><td>EC 收入上限 / MSR / 配额若调整可能影响买家池；本项目已锁定旧规为主要对冲</td></tr>
+  </table>
+</section>
+
+<!-- 最终结论 -->
+<section>
+  <div class="section-title">🎯 最终结论</div>
+  <div class="summary-box">
+    <strong>🏠 自住（推荐）：</strong>认可北部转型的 HDB 升级家庭是核心客群。旧规 5 年 MOP + DPS + $30,000 CPF 津贴，叠加 300m 到 TEL、紧邻 Woodlands Health、十年首个 EC 的稀缺性，自住体验与长期价值兼具——但需接受三年等待期与高位定价。
+  </div>
+  <div class="summary-box">
+    <strong>💼 投资（有条件推荐）：</strong>适合押注 Woodlands Regional Centre + RTS + JS-SEZ 的长线投资者。核心赌注是 2035 年 MOP 解锁时北部的价值重估；但高定价已消耗安全边际，回报更依赖规划落地而非折价套利，且 5 年内无租金现金流。
+  </div>
+  <div class="summary-box">
+    <strong>🚫 不推荐：</strong>短线投机者、依赖租金现金流者、对三年锁定与高定价敏感者——创纪录地价 + 期房 + 5 年 MOP 的组合不适合追求流动性的资金。
+  </div>
+</section>
+
+<footer>
+  Wynwood Grand Investment Analysis · 数据来源：CDL 官方新闻稿（2026-12-09）、官方项目详情页、HDB/URA 招标文件、EdgeProp / 99.co / 各 EC 资讯站交叉核实 · 生成于 2026-12-19<br>
+  同地块早期规划稿参见 <a href="../woodlands-ec-plot-a/woodlands-ec-plot-a-analysis.html">Woodlands EC (Plot A)</a>（当时为 495 套规划、定价未公布）。
+  <div class="disclaimer">本报告仅供参考，不构成投资建议。房产投资有风险，决策需谨慎。项目为期房，所有价格、户型、时间节点以开发商最终销售手册与官方公布为准；数据截至 2026 年 12 月。</div>
+</footer>
+
+</div>
+</body>
+</html>

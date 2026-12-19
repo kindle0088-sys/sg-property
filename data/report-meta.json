@@ -2,6 +2,10 @@
   "generated": "2026-11-03T11:51:21.077Z",
   "note": "tenure: 99年/Freehold; top: TOP 年份(期房为预计)或区间(Bidadari 2015-2025)",
   "projects": {
+    "wynwood-grand": {
+      "tenure": "99年",
+      "top": "2030"
+    },
     "whistler-grand": {
       "tenure": "99年",
       "top": "2021"
