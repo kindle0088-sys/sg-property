@@ -164,19 +164,40 @@ async function main() {
   } else {
     console.log('\n3/5 Fetching rentals...');
     const now = new Date();
-    // 从当前季度往前推 3 个季度（跨年安全），直到拉到非空数据。
-    // URA rental 按 refPeriod 返回整季数据，回退顺序：本季 → 上季 → 上上季
-    const quarters = [];
-    for (let i = 0; i < 3; i++) {
-      const m = now.getMonth() - i * 3;
+    // 拉取「本季 + 上季」并合并：单季在季度前段只发布了 1~2 个月数据，样本偏小；
+    // 拼接上一完整季度可平滑季节性、保证样本量。若本季尚无数据，自动退化为上季单季；
+    // 若两季皆空，再往前探一季兜底（跨年安全）。
+    const quarterAt = (back) => {
+      const m = now.getMonth() - back * 3;
       const q = Math.floor(((m % 12) + 12) % 12 / 3) + 1;
       const yy = now.getFullYear() - (m < 0 ? 1 : 0);
-      quarters.push(`${String(yy).slice(-2)}Q${q}`);
+      return `${String(yy).slice(-2)}Q${q}`;
+    };
+    const merged = [];
+    for (const back of [0, 1]) {
+      const rp = quarterAt(back);
+      try {
+        const rows = await fetchRentals(rp);
+        console.log(rows.length
+          ? `  ${rp}: ${rows.length} rental records`
+          : `  ${rp}: empty`);
+        merged.push(...rows);
+      } catch (e) {
+        console.log(`  ${rp}: ${e.message}`);
+      }
     }
-    for (const rp of quarters) {
-      try { rawRent = await fetchRentals(rp); if (rawRent.length) { console.log(`  Found ${rawRent.length} rental records for ${rp}`); break; } }
-      catch (e) { console.log(`  ${rp}: ${e.message}`); }
+    if (!merged.length) {
+      const rp = quarterAt(2);
+      try {
+        const rows = await fetchRentals(rp);
+        merged.push(...rows);
+        console.log(rows.length ? `  ${rp}: ${rows.length} rental records (fallback)` : `  ${rp}: empty`);
+      } catch (e) {
+        console.log(`  ${rp}: ${e.message}`);
+      }
     }
+    rawRent = merged;
+    console.log(`  Total merged rental records: ${rawRent.length}`);
   }
 
   // 4. Process (in --skip-ura mode, rebuild URA projects/rentals from committed artifacts)
